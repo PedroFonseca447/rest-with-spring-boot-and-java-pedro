@@ -1,7 +1,8 @@
 package br.com.pedro.rest_with_spring_boot_and_java_pedro.exception.handler;
 
 import br.com.pedro.rest_with_spring_boot_and_java_pedro.exception.ExceptionResponse;
-import br.com.pedro.rest_with_spring_boot_and_java_pedro.exception.UnsupportedMathOperationException;
+import br.com.pedro.rest_with_spring_boot_and_java_pedro.exception.ResourceNotFound;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -22,10 +23,10 @@ public class CustomizedEntityResponseHandler extends ResponseEntityExceptionHand
     }
 
 
-    @ExceptionHandler(UnsupportedMathOperationException.class)
-    public final ResponseEntity<ExceptionResponse>  handleBadRequestExceptions(UnsupportedMathOperationException ex, WebRequest request) {
+    @ExceptionHandler(ResourceNotFound.class)
+    public final ResponseEntity<ExceptionResponse>  handleNotFoundExceptions(ResourceNotFound ex, WebRequest request) {
         //nesse caso como eu criei uma .execeptio, essa ira ser customizada com uma mensagem separada e com outro status de erro
         ExceptionResponse exceptionResponse = new ExceptionResponse(new Date(), ex.getMessage(), request.getDescription(false));
-        return new ResponseEntity<>(exceptionResponse, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(exceptionResponse, HttpStatus.NOT_FOUND);
     }
 }
